@@ -87,7 +87,7 @@ class AsyncDirectoryScanner:
         limits = httpx.Limits(max_keepalive_connections=self.concurrency, max_connections=self.concurrency)
         
         # 3. استخدام AsyncClient للبرمجة غير المتزامنة (Asynchronous I/O)
-        async with httpx.AsyncClient(limits=limits, verify=False) as client:
+        async with httpx.AsyncClient(limits=limits, verify=True) as client:
             tasks = [self.check_route(client, semaphore, p) for p in paths]
             
             completed = 0
