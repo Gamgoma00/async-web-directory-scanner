@@ -1,35 +1,52 @@
-Async Web Directory and File Scanner
+# Async Web Directory and File Scanner
 
-A Python-based asynchronous tool for scanning web directories and files on a target web server.
+A Python-based asynchronous tool for checking potential web directories and files on a target web server.
 
-Features
+## Features
 
-Asynchronous HTTP requests using asyncio and httpx.
+- Asynchronous HTTP requests using `asyncio` and `httpx`.
+- Configurable request concurrency.
+- Configurable request timeout.
+- HTTP response status and response-size reporting.
+- Optional wordlist filtering for WordPress, ASP.NET, and PHP-related paths.
 
-Configurable concurrency.
+## Requirements
 
-HTTP timeout handling.
+- Python 3.8 or later.
+- `httpx`.
 
-Response status and size reporting.
+## Installation
 
-Filtering wordlist entries based on selected technologies (WordPress, ASP.NET, and PHP).
+Install the dependency with:
 
-Technologies
+```bash
+python -m pip install httpx
+```
 
-Python
+## Usage
 
-asyncio
+Display the available command-line options:
 
-httpx
+```bash
+python directory_scanner.py -h
+```
 
-argparse
+Run the scanner against a web server you own or are explicitly authorized to test:
 
-Usage
+```bash
+python directory_scanner.py -u http://127.0.0.1:8000 -w wordlist.txt -c 50 --timeout 5
+```
 
-python subdomainScanner.py -h
+Arguments:
 
-Check the available command-line options before running a scan.
+- `-u, --url`: Target base URL.
+- `-w, --wordlist`: Path to the wordlist file.
+- `-c, --concurrency`: Maximum number of concurrent requests (default: 100).
+- `--timeout`: Request timeout in seconds (default: 3).
+- `--tech`: Optional wordlist filter: `wordpress`, `aspnet`, or `php`.
 
-Disclaimer
+The wordlist should contain one candidate path per line. Lines beginning with `#` and blank lines are ignored.
 
-This tool is intended for authorized security testing and educational purposes only. Only scan systems you own or have explicit permission to test.
+## Disclaimer
+
+This tool is intended for educational use and authorized security testing only. Scan only systems you own or have explicit permission to test.
